@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="A little corner of the internet made by Luliika Ivan.">
+  <title>Luliika Ivan — A little about me</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5f0;
+      --ink: #20231f;
+      --muted: #656a62;
+      --green: #526b4e;
+      --line: #dedfd7;
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 84px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.04em;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--green);
+    }
+
+    main {
+      padding: 100px 0 90px;
+    }
+
+    .intro {
+      max-width: 760px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    .portrait {
+      width: min(100%, 160px);
+      justify-self: start;
+      margin: 0;
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 160px 160px 6px 6px;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .portrait figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    .about {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin-top: 100px;
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about::before {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      right: 5%;
+      width: clamp(240px, 42vw, 360px);
+      aspect-ratio: 4 / 5;
+      transform: translateY(-50%);
+      border-radius: 130px 130px 6px 6px;
+      background: url("../WhatsApp Image 2026-12-05 at 09.14.19.jpeg") center 25% / cover no-repeat;
+      content: "";
+      filter: grayscale(1);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .about-content {
+      max-width: 760px;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .about h2 {
+      margin: 0 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .about h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .about h3 span {
+      color: var(--green);
+      font-style: italic;
+    }
+
+    .about h4 {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .about-content > p:not(.subtitle) {
+      max-width: 620px;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .about-content .motto {
+      margin-top: 26px;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
+    }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact .subtitle {
+      margin-bottom: 8px;
+    }
+
+    .contact h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-link {
+      color: var(--green);
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration-color: #b7bcb2;
+      text-underline-offset: 5px;
+    }
+
+    .contact-icon {
+      display: inline-block;
+      width: 1.5em;
+      margin-right: 0.35em;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0 32px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .portrait {
+        width: min(65%, 160px);
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        width: min(100% - 36px, 1120px);
+      }
+
+      header {
+        min-height: 72px;
+      }
+
+      nav {
+        gap: 17px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .contact {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 28px 0;
+      }
+
+      main {
+        padding: 78px 0 68px;
+      }
+
+      .about {
+        margin-top: 76px;
+        padding: 32px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="wordmark" href="#home" aria-label="Luliika Ivan, home">LI.</a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <div class="hero">
+        <figure class="portrait">
+          <img src="../WhatsApp Image 2026-12-05 at 09.14.19.jpeg" alt="Luliika seated and looking at his phone">
+          <figcaption>Luliika Ivan</figcaption>
+        </figure>
+        <section class="intro" aria-label="Introduction">
+          <p class="eyebrow">A little corner of the internet</p>
+        </section>
+      </div>
+
+      <section id="about" class="about" aria-labelledby="about-title">
+        <div class="about-content">
+          <p class="subtitle">GET TO KNOW ME</p>
+          <h2 id="about-title">About Me</h2>
+          <h3>Hello, I'm <span>Luliika Ivan.</span></h3>
+          <h4>Aspiring Web Designer &amp; App Developer</h4>
+          <p>
+            I am a passionate Computer Science student
+            at Kyambogo University, driven by creativity,
+            curiosity and a love for technology.
+          </p>
+          <p>
+            My interests include web designing and
+            application development. I enjoy learning
+            new technologies and turning creative ideas
+            into meaningful digital experiences.
+          </p>
+          <p>
+            My dream is to become one of the best web
+            designers, creating beautiful, innovative
+            and user-friendly websites.
+          </p>
+          <p>
+            I’m a hardworking, versatile young person who’s capable of
+            taking on a variety of tasks.
+          </p>
+          <p class="motto">
+            Dream big. Code smart. Create something
+            extraordinary.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="subtitle">GET IN TOUCH</p>
+          <h2 id="contact-title">Contact</h2>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="tel:+256776043152"><span class="contact-icon" aria-hidden="true">☎</span>+256 776 043 152</a>
+          <a class="contact-link" href="mailto:luliikaivan2003@gmail.com"><span class="contact-icon" aria-hidden="true">✉</span>luliikaivan2003@gmail.com</a>
+          <a class="contact-link" href="https://x.com/ivan256" target="_blank" rel="noopener noreferrer" aria-label="X profile: @ivan256"><span class="contact-icon" aria-hidden="true">𝕏</span>@ivan256</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Made with care by Luliika</span>
+      <span>My first website · 2026</span>
+    </footer>
+  </div>
+</body>
+</html>
